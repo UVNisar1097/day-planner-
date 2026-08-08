@@ -1,0 +1,768 @@
+/* ============================================================
+   Day Planner — Design System
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── Dark theme (default) ─────────────────────────────────── */
+:root {
+  --bg:           #0f1117;
+  --surface:      #1a1d27;
+  --surface-2:    #22263a;
+  --surface-3:    #2a2f47;
+  --accent:       #6c63ff;
+  --accent-light: #8b85ff;
+  --accent-glow:  rgba(108, 99, 255, 0.22);
+  --text:         #e8eaf6;
+  --text-2:       #a9adc8;
+  --muted:        #6b7280;
+  --border:       #2d3148;
+  --border-2:     #3a3f5c;
+  --radius:       10px;
+  --radius-lg:    16px;
+  --shadow:       0 4px 24px rgba(0, 0, 0, 0.45);
+  --shadow-sm:    0 2px 8px rgba(0, 0, 0, 0.3);
+  --transition:   0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Task chip palette */
+  --chip-1: #6c63ff;
+  --chip-2: #ff6584;
+  --chip-3: #43b89c;
+  --chip-4: #f7b731;
+  --chip-5: #fd7272;
+  --chip-6: #45aaf2;
+  --chip-7: #a55eea;
+  --chip-8: #26de81;
+}
+
+/* ── Light theme override ─────────────────────────────────── */
+[data-theme="light"] {
+  --bg:           #f0f2fc;
+  --surface:      #ffffff;
+  --surface-2:    #eef0f8;
+  --surface-3:    #e4e7f5;
+  --accent:       #5a52e0;
+  --accent-light: #7870f0;
+  --accent-glow:  rgba(90, 82, 224, 0.15);
+  --text:         #1a1d27;
+  --text-2:       #4a4f6a;
+  --muted:        #7b809a;
+  --border:       #d0d3e8;
+  --border-2:     #babdda;
+  --shadow:       0 4px 24px rgba(60, 60, 120, 0.1);
+  --shadow-sm:    0 2px 8px rgba(60, 60, 120, 0.08);
+}
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background var(--transition), color var(--transition);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  height: 62px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background var(--transition), border-color var(--transition);
+  flex-shrink: 0;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px var(--accent-glow);
+}
+
+.header-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.header-title span {
+  color: var(--accent);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--surface-3);
+  border-color: var(--border-2);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle .toggle-icon {
+  font-size: 1rem;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle:hover .toggle-icon {
+  transform: rotate(20deg) scale(1.15);
+}
+
+/* ── App Shell ────────────────────────────────────────────── */
+.app-shell {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 62px);
+}
+
+/* ── Left Panel — Inbox ───────────────────────────────────── */
+.panel-inbox {
+  width: 300px;
+  min-width: 260px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+  gap: 20px;
+  overflow-y: auto;
+  flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.panel-inbox::-webkit-scrollbar { width: 4px; }
+.panel-inbox::-webkit-scrollbar-track { background: transparent; }
+.panel-inbox::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 4px;
+}
+
+/* Date display */
+.inbox-date {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.date-day {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  line-height: 1;
+  transition: color var(--transition);
+}
+
+.date-full {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: color var(--transition);
+}
+
+/* Add Task Form */
+.add-task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-task-label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  transition: color var(--transition);
+}
+
+.add-task-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-task-input {
+  flex: 1;
+  padding: 9px 13px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.87rem;
+  outline: none;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.add-task-input::placeholder { color: var(--muted); }
+
+.add-task-input:focus {
+  border-color: var(--accent);
+  background: var(--surface-3);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.add-task-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 300;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition), transform 0.15s, box-shadow var(--transition);
+  box-shadow: 0 2px 10px var(--accent-glow);
+}
+
+.add-task-btn:hover {
+  background: var(--accent-light);
+  transform: translateY(-1px) scale(1.06);
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.add-task-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Inbox Section Header */
+.inbox-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inbox-section-title {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  transition: color var(--transition);
+}
+
+.task-count-badge {
+  background: var(--surface-3);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 8px;
+  min-width: 22px;
+  text-align: center;
+  transition: all var(--transition);
+}
+
+/* Inbox Drop Zone */
+.inbox-dropzone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 80px;
+  border-radius: var(--radius);
+  padding: 4px;
+  transition: background var(--transition), border var(--transition);
+}
+
+.inbox-dropzone.drag-over {
+  background: var(--accent-glow);
+  border: 1.5px dashed var(--accent);
+}
+
+.inbox-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 16px;
+  color: var(--muted);
+  text-align: center;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.inbox-empty .empty-icon {
+  font-size: 1.6rem;
+  opacity: 0.5;
+}
+
+.inbox-empty p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* ── Task Chip ─────────────────────────────────────────────── */
+.task-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  cursor: grab;
+  user-select: none;
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.task-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.task-chip:active {
+  cursor: grabbing;
+}
+
+.task-chip.dragging {
+  opacity: 0.4;
+  transform: scale(0.96);
+  box-shadow: none;
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chip-text {
+  flex: 1;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.35;
+  word-break: break-word;
+  transition: color var(--transition);
+}
+
+.chip-delete {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.chip-delete:hover {
+  background: rgba(255, 101, 132, 0.18);
+  color: #ff6584;
+  transform: scale(1.15);
+}
+
+/* ── Right Panel — Timeline ───────────────────────────────── */
+.panel-timeline {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--bg);
+  transition: background var(--transition);
+}
+
+.panel-timeline::-webkit-scrollbar { width: 5px; }
+.panel-timeline::-webkit-scrollbar-track { background: transparent; }
+.panel-timeline::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 5px;
+}
+
+.timeline-heading {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 16px;
+  transition: color var(--transition);
+}
+
+/* ── Time Slot Row ─────────────────────────────────────────── */
+.slot-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  min-height: 58px;
+  position: relative;
+}
+
+.slot-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 68px;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+  transition: background var(--transition);
+}
+
+.slot-label {
+  width: 60px;
+  padding-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 12px;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.slot-row.current-hour .slot-label {
+  color: var(--accent);
+}
+
+.slot-row.current-hour::before {
+  background: var(--accent);
+  height: 2px;
+}
+
+.slot-drop {
+  flex: 1;
+  min-height: 54px;
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  transition: background var(--transition), border var(--transition), box-shadow var(--transition);
+  border: 1.5px solid transparent;
+}
+
+.slot-drop.drag-over {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-glow);
+}
+
+.slot-drop.drag-over::after {
+  content: 'Drop here';
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--accent);
+  align-self: center;
+  opacity: 0.7;
+  pointer-events: none;
+  display: none;
+}
+
+.slot-drop:empty.drag-over::after {
+  display: flex;
+}
+
+/* Chips inside timeline are slightly smaller */
+.slot-drop .task-chip {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  padding: 6px 10px;
+}
+
+/* ── Scrollable timeline chip variant ────────────────────────*/
+.slot-drop .chip-text {
+  font-size: 0.82rem;
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+@keyframes chipIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.task-chip {
+  animation: chipIn 0.22s cubic-bezier(0.4, 0, 0.2, 1) both;
+  /* include done-state properties so they transition smoothly */
+  transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.35s ease,
+              filter 0.35s ease,
+              background 0.35s ease,
+              border-color 0.35s ease;
+}
+
+/* ── Completed state ──────────────────────────────────────── */
+.task-chip.chip--done {
+  opacity: 0.5;
+  filter: grayscale(1);
+  background: var(--surface-2) !important;
+  border-color: var(--border) !important;
+}
+
+.task-chip.chip--done .chip-text {
+  text-decoration: line-through;
+  color: var(--muted);
+  transition: color 0.35s ease, text-decoration 0.1s;
+}
+
+.task-chip.chip--done .chip-dot {
+  opacity: 0.35;
+  transition: opacity 0.35s ease;
+}
+
+.task-chip.chip--done:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── Chip Checkbox ────────────────────────────────────────── */
+.chip-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.chip-checkbox:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.chip-checkbox:checked {
+  background: var(--muted);
+  border-color: var(--muted);
+}
+
+.chip-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  width: 4px;
+  height: 7px;
+  border: 1.5px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .app-shell {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .panel-inbox {
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: 50vh;
+  }
+
+  .panel-timeline {
+    padding: 16px;
+  }
+
+  .header {
+    padding: 0 16px;
+  }
+}
+
+/* ── Confirmation Modal ────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 20px;
+  animation: overlayIn 0.2s ease both;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow), 0 0 0 1px var(--border);
+  padding: 32px 28px 24px;
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: cardIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: scale(0.88) translateY(12px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+.modal-icon {
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.modal-message {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.5;
+  transition: color var(--transition);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background var(--transition), color var(--transition),
+              border-color var(--transition), transform 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+.modal-btn:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.modal-btn--cancel {
+  background: var(--surface-2);
+  color: var(--text-2);
+  border-color: var(--border);
+}
+
+.modal-btn--cancel:hover {
+  background: var(--surface-3);
+  color: var(--text);
+  border-color: var(--border-2);
+}
+
+.modal-btn--danger {
+  background: rgba(255, 101, 132, 0.15);
+  color: #ff6584;
+  border-color: rgba(255, 101, 132, 0.35);
+}
+
+.modal-btn--danger:hover {
+  background: rgba(255, 101, 132, 0.25);
+  border-color: rgba(255, 101, 132, 0.6);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 101, 132, 0.2);
+}
+
+.modal-btn--danger:active {
+  transform: translateY(0);
+}
