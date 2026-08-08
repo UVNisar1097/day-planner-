@@ -12,91 +12,65 @@
 </head>
 <body>
 
-  <!-- ══════════════════════════════════════════════════════
-       HEADER
-  ══════════════════════════════════════════════════════ -->
-  <header class="header" role="banner">
-    <div class="header-brand">
-      <div class="header-icon" aria-hidden="true">📅</div>
-      <h1 class="header-title">Day<span>Planner</span></h1>
-    </div>
-
-    <button
-      id="theme-toggle"
-      class="theme-toggle"
-      type="button"
-      title="Switch to light mode"
-      aria-label="Toggle dark/light theme"
-    >
-      <span class="toggle-icon" aria-hidden="true">☀️</span>
-      <span class="toggle-label">Light</span>
-    </button>
-  </header>
-
-  <!-- ══════════════════════════════════════════════════════
-       APP SHELL
-  ══════════════════════════════════════════════════════ -->
-  <div class="app-shell">
-
-    <!-- ── LEFT PANEL — Inbox ─────────────────────────── -->
-    <aside class="panel-inbox" aria-label="Task inbox">
-
-      <!-- Date -->
-      <div class="inbox-date">
-        <div id="date-day"  class="date-day"></div>
-        <div id="date-full" class="date-full"></div>
-      </div>
-
-      <!-- Add Task -->
-      <div class="add-task-form" role="form" aria-label="Add new task">
-        <label for="task-input" class="add-task-label">New Task</label>
-        <div class="add-task-row">
-          <input
-            id="task-input"
-            class="add-task-input"
-            type="text"
-            placeholder="What needs to be done?"
-            maxlength="120"
-            autocomplete="off"
-            aria-label="Task description"
-          />
-          <button
-            id="add-task-btn"
-            class="add-task-btn"
-            type="button"
-            title="Add task (or press Enter)"
-            aria-label="Add task"
-          >+</button>
+  <div class="dashboard">
+    <!-- ── LEFT PANEL — Sidebar ─────────────────────────── -->
+    <aside class="sidebar" aria-label="Sidebar">
+      
+      <div class="user-profile">
+        <div class="profile-avatar">👋</div>
+        <div class="profile-info">
+          <h1 class="profile-name">Planner</h1>
+          <p class="profile-status">Organise your day</p>
         </div>
       </div>
 
-      <!-- Unscheduled Tasks -->
-      <div class="inbox-section-header">
-        <span class="inbox-section-title">Unscheduled</span>
-        <span id="task-count" class="task-count-badge">0</span>
+      <div class="new-task-section">
+        <button id="add-task-btn" class="btn-primary">+ New Task</button>
+        <div id="task-input-container" class="task-input-container hidden">
+          <input
+            id="task-input"
+            class="task-input"
+            type="text"
+            placeholder="Type task & press enter"
+            maxlength="120"
+            autocomplete="off"
+          />
+        </div>
       </div>
 
-      <div
-        id="inbox-dropzone"
-        class="inbox-dropzone"
-        role="list"
-        aria-label="Unscheduled tasks — drop here to unschedule"
-      ></div>
+      <div class="inbox-section">
+        <div class="inbox-header">
+          <h3>Unscheduled Tasks</h3>
+          <span id="task-count" class="badge">0</span>
+        </div>
+        <div
+          id="inbox-dropzone"
+          class="inbox-dropzone"
+          role="list"
+          aria-label="Unscheduled tasks"
+        ></div>
+      </div>
 
     </aside>
 
-    <!-- ── RIGHT PANEL — Timeline ─────────────────────── -->
-    <main class="panel-timeline" role="main" aria-label="Daily timeline">
+    <!-- ── RIGHT PANEL — Main Content ─────────────────────── -->
+    <main class="main-content" role="main" aria-label="Daily timeline">
+      
+      <header class="main-header">
+        <div>
+          <h2 id="greeting-title">Good Morning! ☀️</h2>
+          <p id="current-date" class="subtitle">Today's Schedule</p>
+        </div>
+      </header>
 
-      <p class="timeline-heading">Today's Schedule &mdash; 6 AM to 11 PM</p>
-
-      <div id="timeline-container" aria-label="Hourly time slots">
-        <!-- Slots are injected here by app.js -->
+      <div class="calendar-wrapper">
+        <div id="timeline-container" class="timeline" aria-label="Hourly time slots">
+          <!-- Slots are injected here by app.js -->
+        </div>
       </div>
 
     </main>
-
-  </div><!-- /.app-shell -->
+  </div>
 
   <!-- ══════════════════════════════════════════════════════
        CONFIRMATION MODAL

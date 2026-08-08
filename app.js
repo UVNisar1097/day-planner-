@@ -4,7 +4,6 @@
 // ============================================================
 
 const STORAGE_KEY_TASKS  = 'dayplanner_tasks';
-const STORAGE_KEY_THEME  = 'dayplanner_theme';
 
 const CHIP_COLORS = [
   '#6c63ff', '#ff6584', '#43b89c', '#f7b731',
@@ -56,46 +55,26 @@ function loadTasks() {
   }
 }
 
-// ── Theme ─────────────────────────────────────────────────────
-
-function loadTheme() {
-  const saved = localStorage.getItem(STORAGE_KEY_THEME) || 'dark';
-  applyTheme(saved);
-}
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem(STORAGE_KEY_THEME, theme);
-  updateToggleButton(theme);
-}
-
-function toggleTheme() {
-  const current = document.documentElement.getAttribute('data-theme') || 'dark';
-  applyTheme(current === 'dark' ? 'light' : 'dark');
-}
-
-function updateToggleButton(theme) {
-  const btn = document.getElementById('theme-toggle');
-  if (!btn) return;
-  if (theme === 'dark') {
-    btn.querySelector('.toggle-icon').textContent  = '☀️';
-    btn.querySelector('.toggle-label').textContent = 'Light';
-    btn.title = 'Switch to light mode';
-  } else {
-    btn.querySelector('.toggle-icon').textContent  = '🌙';
-    btn.querySelector('.toggle-label').textContent = 'Dark';
-    btn.title = 'Switch to dark mode';
-  }
-}
+// ── Theme (Removed) ───────────────────────────────────────────
+// The app now uses a single, clean white and orange theme.
 
 // ── Date Header ───────────────────────────────────────────────
 
 function renderDateHeader() {
   const now = new Date();
-  const dayEl  = document.getElementById('date-day');
-  const fullEl = document.getElementById('date-full');
-  if (dayEl)  dayEl.textContent  = now.toLocaleDateString('en-US', { weekday: 'long' });
-  if (fullEl) fullEl.textContent = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const dateEl = document.getElementById('current-date');
+  const greetingEl = document.getElementById('greeting-title');
+  
+  if (dateEl) {
+    dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  }
+
+  if (greetingEl) {
+    const hour = now.getHours();
+    if (hour < 12) greetingEl.innerHTML = 'Good Morning! ☀️';
+    else if (hour < 18) greetingEl.innerHTML = 'Good Afternoon! 🌤️';
+    else greetingEl.innerHTML = 'Good Evening! 🌙';
+  }
 }
 
 // ── Task CRUD ─────────────────────────────────────────────────
@@ -341,26 +320,43 @@ function buildTimeline() {
 // ── Input Handling ────────────────────────────────────────────
 
 function initInput() {
+  const inputContainer = document.getElementById('task-input-container');
   const input = document.getElementById('task-input');
   const btn   = document.getElementById('add-task-btn');
-  if (!input || !btn) return;
+  if (!input || !btn || !inputContainer) return;
 
   const submit = () => {
-    addTask(input.value);
-    input.value = '';
-    input.focus();
+    const val = input.value.trim();
+    if (val) {
+      addTask(val);
+      input.value = '';
+    }
+    inputContainer.classList.add('hidden'); // hide after submit or if empty
   };
 
-  btn.addEventListener('click', submit);
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (input.value.trim() !== '') {
+      submit();
+    } else {
+      inputContainer.classList.toggle('hidden');
+      if (!inputContainer.classList.contains('hidden')) {
+        input.focus();
+      }
+    }
+  });
+
   input.addEventListener('keydown', e => {
-    if (e.key === 'Enter') submit();
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submit();
+    }
   });
 }
 
 // ── Init ──────────────────────────────────────────────────────
 
 function init() {
-  loadTheme();
   loadTasks();
   renderDateHeader();
   buildTimeline();
@@ -368,12 +364,11 @@ function init() {
   initInput();
   renderAll();
 
-  // Wire theme toggle
-  const toggleBtn = document.getElementById('theme-toggle');
-  if (toggleBtn) toggleBtn.addEventListener('click', toggleTheme);
-
-  // Refresh current-hour highlight every minute
-  setInterval(highlightCurrentHour, 60_000);
+  // Refresh current-hour highlight and greeting every minute
+  setInterval(() => {
+    highlightCurrentHour();
+    renderDateHeader();
+  }, 60_000);
 }
 
 document.addEventListener('DOMContentLoaded', init);
